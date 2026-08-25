@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "design": {
+    "full_chip": "sand_zcy_SMIC14_fix/TOP_CHIP/schematic",
+    "ip": "DCIM_930_2/TOP_TAPEOUT/schematic",
+    "process": "SMIC 14nm",
+    "pad_mode": "01",
+    "numeric_scope": "integer-domain only"
+  },
+  "global_pass_rules": {
+    "exact_path": "bit-exact against integer mathematical reference",
+    "approximate_path": "hard checks for zero/repeatability/sign/trend plus pre-vs-post-silicon correlation and reported error statistics",
+    "external_2ghz": "sampled[4:0] == direct[4:0] == expected RESULT_OUT[39:35] with zero mismatch or missing capture in the specified regression",
+    "internal_2ghz": "two independent indirect frequency measurements agree near 2GHz and sampled result regression has zero mismatch or missing capture"
+  },
+  "tests": [
+    {
+      "id": "PWR-001",
+      "priority": "P0",
+      "name": "Unpowered continuity and shorts",
+      "stage": "power_safety",
+      "vectors": 0,
+      "expected": "No low-resistance supply short or abnormal adjacent-pin short"
+    },
+    {
+      "id": "PWR-002",
+      "priority": "P0",
+      "name": "Current-limited nominal power-up",
+      "stage": "power_safety",
+      "vectors": 0,
+      "expected": "No overcurrent, abnormal heating, oscillation with clocks disabled, or pad contention"
+    },
+    {
+      "id": "SEL-001",
+      "priority": "P0",
+      "name": "Select DCIM Y mode",
+      "stage": "interface",
+      "settings": {"pad_mod": "01", "pad_bnksel": 1},
+      "expected": "DCIM drives mapped Y outputs without contention"
+    },
+    {
+      "id": "RST-001",
+      "priority": "P0",
+      "name": "Asynchronous DFF reset",
+      "stage": "interface",
+      "settings": {"pad_add[4]": 1, "CIM_EN": 0},
+      "expected": "All eight Q[0] observation pads and five sampled-result DFFs clear"
+    },
+    {
+      "id": "SHF-001",
+      "priority": "P0",
+      "name": "A 256-bit shift chain walking and PRBS",
+      "stage": "serial_chain",
+      "chain": "A",
+      "length_bits": 256,
+      "patterns": ["walking_1", "walking_0", "PRBS7"],
+      "expected": "Zero bit errors at DFF_IN_A_OUT; LSB-first verified"
+    },
+    {
+      "id": "SHF-002",
+      "priority": "P0",
+      "name": "B 256-bit shift chain walking and PRBS",
+      "stage": "serial_chain",
+      "chain": "B",
+      "length_bits": 256,
+      "patterns": ["walking_1", "walking_0", "PRBS7"],
+      "expected": "Zero bit errors at DFF_IN_B_OUT; LSB-first verified"
+    },
+    {
+      "id": "SHF-003",
+      "priority": "P0",
+      "name": "Four 64-bit weight chain walking and PRBS",
+      "stage": "serial_chain",
+      "chains": ["W_A", "W_B", "W_C", "W_D"],
+      "length_bits": 64,
+      "patterns": ["walking_1", "walking_0", "PRBS7"],
+      "expected": "Zero bit errors on all weight Q[0] observation pads"
+    },
+    {
+      "id": "SHF-004",
+      "priority": "P0",
+      "name": "Two 8-bit MX chain exhaustive byte load",
+      "stage": "serial_chain",
+      "chains": ["MX_IN", "MX_W"],
+      "length_bits": 8,
+      "patterns": ["all_256_bytes"],
+      "expected": "Zero bit errors on both MX Q[0] observation pads"
+    },
+    {
+      "id": "SHF-005",
+      "priority": "P0",
+      "name": "Unified 256-cycle frame alignment",
+      "stage": "serial_chain",
+      "expected": "A/B occupy cycles 1-256; weights valid in cycles 193-256; MX valid in cycles 249-256"
+    },
+    {
+      "id": "MX-001",
+      "priority": "P0",
+      "name": "MX 8-bit adder directed",
+      "stage": "arithmetic",
+      "vectors": ["00+00", "00+FF", "01+01", "7F+01", "80+80", "FF+FF", "walking_bits"],
+      "expected": "MX_S[8:0] equals unsigned 9-bit addition"
+    },
+    {
+      "id": "MX-002",
+      "priority": "P1",
+      "name": "MX 8-bit adder random",
+      "stage": "arithmetic",
+      "vectors": 1000,
+      "expected": "Zero bit-exact mismatches"
+    },
+    {
+      "id": "LUT-001",
+      "priority": "P0",
+      "name": "Single-lane single-group unsigned LUT",
+      "stage": "mac_function",
+      "sign": 0,
+      "coverage": {"lanes": "0..15", "groups": "0..3", "trees": ["AB", "CD"], "sources": ["A", "B", "A+B"]},
+      "expected": "Groups 2/3 bit-exact; groups 0/1 satisfy approximate-path hard checks and correlation"
+    },
+    {
+      "id": "LUT-002",
+      "priority": "P0",
+      "name": "Single-lane signed weight boundaries",
+      "stage": "mac_function",
+      "sign": 1,
+      "weights": [0, 1, 7, -1, -8],
+      "expected": "SIGN=1 follows 4-bit two's-complement weight interpretation"
+    },
+    {
+      "id": "MAC-001",
+      "priority": "P0",
+      "name": "Multi-lane unsigned accumulation and carry",
+      "stage": "mac_function",
+      "sign": 0,
+      "active_lane_counts": [2, 4, 8, 16],
+      "expected": "Exact groups match integer reference bit-for-bit"
+    },
+    {
+      "id": "MAC-002",
+      "priority": "P0",
+      "name": "Multi-lane signed accumulation and cancellation",
+      "stage": "mac_function",
+      "sign": 1,
+      "patterns": ["all_positive", "all_negative", "alternating_sign", "exact_cancel", "signed_boundaries"],
+      "expected": "Exact groups match signed integer reference bit-for-bit"
+    },
+    {
+      "id": "MOD-000",
+      "priority": "P0",
+      "name": "INT4 AB packing",
+      "stage": "mode_packing",
+      "core_mode": 0,
+      "expected": "RESULT_OUT fields match mode-0 packing"
+    },
+    {
+      "id": "MOD-001",
+      "priority": "P0",
+      "name": "INT4 CD packing",
+      "stage": "mode_packing",
+      "core_mode": 1,
+      "expected": "RESULT_OUT fields match mode-1 packing"
+    },
+    {
+      "id": "MOD-002",
+      "priority": "P0",
+      "name": "INT8 shift and packing",
+      "stage": "mode_packing",
+      "core_mode": 2,
+      "expected": "RESULT_OUT fields and zero padding match mode-2 definition"
+    },
+    {
+      "id": "MOD-003",
+      "priority": "P0",
+      "name": "FP4-named integer-combination mode",
+      "stage": "mode_packing",
+      "core_mode": 3,
+      "expected": "Shift-by-4 combination, fields and zero padding match mode-3 definition"
+    },
+    {
+      "id": "MOD-004",
+      "priority": "P0",
+      "name": "FP6-named integer-combination mode",
+      "stage": "mode_packing",
+      "core_mode": 4,
+      "expected": "Shift-by-8 combination and fields match mode-4 definition"
+    },
+    {
+      "id": "MOD-005",
+      "priority": "P0",
+      "name": "FP8-named integer-combination mode",
+      "stage": "mode_packing",
+      "core_mode": 5,
+      "expected": "Final shift-by-4 combination, field and zero padding match mode-5 definition"
+    },
+    {
+      "id": "MOD-006",
+      "priority": "P2",
+      "name": "Reserved mode observation",
+      "stage": "mode_packing",
+      "core_modes": [6, 7],
+      "expected": "Record only; no functional value required"
+    },
+    {
+      "id": "MUX-001",
+      "priority": "P1",
+      "name": "Core versus TAPEOUT2 output mux",
+      "stage": "diagnostic",
+      "settings": {"pad_bnksel_values": [0, 1]},
+      "expected": "Output source switches without stuck bits or contention"
+    },
+    {
+      "id": "RND-001",
+      "priority": "P1",
+      "name": "Nominal random regression",
+      "stage": "mac_function",
+      "vectors_per_mode_per_sign": 1000,
+      "modes": [0, 1, 2, 3, 4, 5],
+      "signs": [0, 1],
+      "expected": "Exact-path zero mismatch; approximate-path metrics and correlation recorded"
+    },
+    {
+      "id": "EXT-001",
+      "priority": "P0",
+      "name": "External differential clock baseline capture",
+      "stage": "frequency_external",
+      "frequency_ghz": 0.25,
+      "settings": {"ckbuff_high_en": 0},
+      "expected": "sampled[4:0] equals direct[4:0] and expected RESULT_OUT[39:35]"
+    },
+    {
+      "id": "EXT-002",
+      "priority": "P0",
+      "name": "External differential 2GHz target",
+      "stage": "frequency_external",
+      "frequency_ghz": 2.0,
+      "vectors": 20,
+      "repeats_per_vector": 1000,
+      "settings": {"ckbuff_high_en": 0, "initial_cim_en_setup_ns": 2.0},
+      "expected": "Zero sampled/direct/expected mismatches and zero missing captures"
+    },
+    {
+      "id": "EXT-003",
+      "priority": "P1",
+      "name": "External frequency shmoo beyond target",
+      "stage": "frequency_external",
+      "frequency_ghz": [0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 1.8, 1.9, 2.0, 2.05, 2.1],
+      "expected": "Record first repeatable failure; 2GHz remains the required target"
+    },
+    {
+      "id": "EXT-004",
+      "priority": "P1",
+      "name": "2GHz CIM_EN setup/hold phase sweep",
+      "stage": "frequency_external",
+      "phase_step_ps": "20..50",
+      "expected": "Measured capture window/bathtub; asynchronous aperture failures classified separately"
+    },
+    {
+      "id": "INTOSC-001",
+      "priority": "P0",
+      "name": "Internal oscillator safe current-bias sweep",
+      "stage": "frequency_internal",
+      "current_points": "TBD from current-version PVT simulation",
+      "settings": {"ckbuff_high_en": 1, "vip": "half_vdd", "vin": "half_vdd"},
+      "expected": "Find I_2G with stable near-2GHz spectral peak and safe current/temperature"
+    },
+    {
+      "id": "INTOSC-002",
+      "priority": "P0",
+      "name": "Internal oscillator two-method frequency correlation",
+      "stage": "frequency_internal",
+      "methods": ["near_field_or_supply_spectrum", "CIM_EN_to_sample_latency_distribution"],
+      "expected": "Two independent methods agree within measurement uncertainty near 2GHz"
+    },
+    {
+      "id": "INTOSC-003",
+      "priority": "P0",
+      "name": "Internal near-2GHz result correctness",
+      "stage": "frequency_internal",
+      "vectors": 20,
+      "repeats_per_vector": 1000,
+      "sequence": "data stable and CIM_EN high before switching ckbuff_high_en from 0 to 1",
+      "expected": "Zero sampled/direct/expected mismatches and zero missing captures at I_2G"
+    },
+    {
+      "id": "INTOSC-004",
+      "priority": "P2",
+      "name": "Free-running asynchronous CIM_EN characterization",
+      "stage": "frequency_internal",
+      "expected": "Capture probability and metastability aperture recorded separately from primary functional pass"
+    },
+    {
+      "id": "PVT-001",
+      "priority": "P1",
+      "name": "Voltage and temperature extension",
+      "stage": "robustness",
+      "corners": "TBD from foundry, pad and package ratings",
+      "expected": "Functional and frequency shmoo recorded without exceeding absolute ratings"
+    },
+    {
+      "id": "REL-001",
+      "priority": "P2",
+      "name": "Long-run capture and internal oscillation soak",
+      "stage": "robustness",
+      "duration": "TBD",
+      "expected": "No new errors, thermal runaway, drift outside characterized range, or supply anomaly"
+    }
+  ]
+}
