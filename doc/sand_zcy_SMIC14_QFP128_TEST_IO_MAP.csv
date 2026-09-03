@@ -1,0 +1,129 @@
+﻿QFP128_pin,side,bank,TOP_CHIP_pad,L_SRAM_signal,DCIM_930_2_signal,PLL_signal,direction,test_mode,notes,engineer_IO_TOP_pin(s)
+1,左侧,POWER,VDD_CORE,,,,PWR,all,Core supply; voltage/current TBD,
+2,左侧,POWER,VSS_CORE,,,,PWR,all,Core ground,
+3,左侧,POWER,VDD_IO,,,,PWR,all,IO supply; pad-library name TBD,
+4,左侧,POWER,VSS_IO,,,,PWR,all,IO ground,
+5,左侧,POWER,VDD_SRAM,,,,PWR,L_SRAM,SRAM array supply; voltage TBD,
+6,左侧,POWER,VSS_SRAM,,,,PWR,L_SRAM,SRAM array ground,
+7,左侧,POWER,AVDD_PLL,,,,PWR,PLL/DCIM,Analog supply; voltage TBD,
+8,左侧,POWER,AVSS_PLL,,,,PWR,PLL/DCIM,Analog ground,
+9,左侧,POWER,VPPH_SRAM,,,,PWR,L_SRAM,SRAM high-voltage rail; do not drive until PDK freeze,
+10,左侧,POWER,VSS_VPPH,,,,PWR,L_SRAM,VPPH return,
+11,左侧,POWER,VCCPST,,,,PWR,all,Pad ESD/periphery supply; exact name TBD,
+12,左侧,POWER,VSSPST,,,,PWR,all,Pad ESD/periphery ground,
+13,左侧,POWER,VDD_CORE,,,,PWR,all,Additional core supply for IR drop,
+14,左侧,POWER,VSS_CORE,,,,PWR,all,Additional core ground,
+15,左侧,POWER,AVDD_PLL,,,,PWR,PLL/DCIM,Additional analog supply,
+16,左侧,POWER,AVSS_PLL,,,,PWR,PLL/DCIM,Additional analog ground,
+17,左侧,DCIM_SHARED,pad_mod[0],pad_d[0],pad_mod[0],,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"118,10"
+18,左侧,DCIM_SHARED,pad_mod[1],pad_d[1],pad_mod[1],,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"136,9"
+19,左侧,DCIM_SHARED,pad_bnksel,pad_d[2],pad_bnksel,,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"158,8"
+20,左侧,DCIM_SHARED,pad_bytemask[0],pad_d[3],pad_bytemask[0],,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"115,7"
+21,左侧,DCIM_SHARED,pad_bytemask[1],pad_d[4],pad_bytemask[1],,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"116,6"
+22,左侧,DCIM_SHARED,pad_bytemask[2],pad_d[5],pad_bytemask[2],,input,DCIM or L_SRAM,IP select / mode control; L_SRAM overlay; verify top mux,"119,5"
+23,左侧,DCIM_SHARED,pad_add[14],pad_d[6],pad_add[14],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"165,4"
+24,左侧,DCIM_SHARED,pad_add[13],pad_d[7],pad_add[13],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"141,3"
+25,左侧,DCIM_SHARED,pad_add[12],pad_avcc,pad_add[12],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"140,11,120,26,105,167,137"
+26,左侧,DCIM_SHARED,pad_add[11],pad_sarestrim[0],pad_add[11],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"139,12"
+27,左侧,DCIM_SHARED,pad_add[10],pad_sarestrim[1],pad_add[10],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"138,15"
+28,左侧,DCIM_SHARED,pad_add[9],pad_sarestrim[2],pad_add[9],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"135,16"
+29,左侧,DCIM_SHARED,pad_add[8],pad_sarestrim[3],pad_add[8],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"134,17"
+30,左侧,DCIM_SHARED,pad_add[7],pad_read,pad_add[7],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"133,18"
+31,左侧,DCIM_SHARED,pad_add[6],pad_bgen,pad_add[6],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"132,19"
+32,左侧,DCIM_SHARED,pad_add[5],pad_repen,pad_add[5],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"131,20"
+33,底侧,DCIM_SHARED,pad_add[4],pad_vbl,pad_add[4],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"172,21,110"
+34,底侧,DCIM_SHARED,pad_add[3],pad_tbl,pad_add[3],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"171,22,109"
+35,底侧,DCIM_SHARED,pad_add[2],pad_vwl,pad_add[2],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"170,23,108"
+36,底侧,DCIM_SHARED,pad_add[1],pad_tsl,pad_add[1],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"169,24,107"
+37,底侧,DCIM_SHARED,pad_add[0],pad_vcpst,pad_add[0],,input,DCIM or L_SRAM,pad_add control/serial mux; L_SRAM overlay; verify top mux,"168,27,104"
+38,底侧,DCIM_SHARED,pad_PLLana[1],pad_vsl,pad_PLLana[1],pad_PLLana[1] / ckbuff_high_en,input,PLL,"DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; PLL enable: 0 external differential, 1 internal feedback","102,28,103"
+39,底侧,DCIM_SHARED,pad_PLLana[2],pad_ADDR[0],pad_PLLana[2],pad_PLLana[2] / current_in,analog_input,PLL,DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; Bias current; safe range and I_2G TBD by PVT,"101,29"
+40,底侧,DCIM_SHARED,pad_PLLana[3],pad_ADDR[1],pad_PLLana[3],pad_PLLana[3] / half_vdd,analog_input,PLL,DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; Low-noise common-mode reference,"100,30,2,129,157,79"
+41,底侧,DCIM_SHARED,pad_PLLana[4],pad_ADDR[2],pad_PLLana[4],pad_PLLana[4] / avdd,analog_supply,PLL,DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; Analog supply sense/drive; do not duplicate AVDD without power review,"99,31,2,129,157,79"
+42,底侧,DCIM_SHARED,pad_PLLana[5],pad_ADDR[3],pad_PLLana[5],pad_PLLana[5] / vin,analog_input,PLL,DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; Differential negative input,"98,32"
+43,底侧,DCIM_SHARED,pad_PLLana[6],pad_ADDR[4],pad_PLLana[6],PLL_ANA6_A / pad_PLLana[6],analog_input,PLL,DCIM PLL analog/control pad; exact pad direction must be LVS/top verified; L_SRAM overlay; verify top mux; First parallel current pin for internal analog6 net,"97,96,33"
+44,底侧,DCIM_SHARED,pad_bitsel[2],pad_ADDR[5],pad_bitsel[2],PLL_ANA6_B / pad_PLLana[6],analog_input,PLL,Q[0] observe / chain select; L_SRAM overlay; verify top mux; Second parallel current pin for internal analog6 net; tie/route as required by pad design,"128,34,97,96"
+45,底侧,DCIM_SHARED,pad_bitsel[1],pad_ADDR[6],pad_bitsel[1],,output/input-select,DCIM or L_SRAM,Q[0] observe / chain select; L_SRAM overlay; verify top mux,"127,35"
+46,底侧,DCIM_SHARED,pad_bitsel[0],pad_ADDR[7],pad_bitsel[0],,output/input-select,DCIM or L_SRAM,Q[0] observe / chain select; L_SRAM overlay; verify top mux,"126,36"
+47,底侧,DCIM_SHARED,pad_d[7],pad_ADDR[8],pad_d[7],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"3,37"
+48,底侧,DCIM_SHARED,pad_d[6],pad_ADDR[9],pad_d[6],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"4,38"
+49,底侧,DCIM_SHARED,pad_d[5],pad_WLIN[0],pad_d[5],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"5,39"
+50,底侧,DCIM_SHARED,pad_d[4],pad_WLIN[1],pad_d[4],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"6,40"
+51,底侧,DCIM_SHARED,pad_d[3],pad_WLIN[2],pad_d[3],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"7,41"
+52,底侧,DCIM_SHARED,pad_d[2],pad_WLIN[3],pad_d[2],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"8,42"
+53,底侧,DCIM_SHARED,pad_d[1],pad_WLIN[4],pad_d[1],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"9,43"
+54,底侧,DCIM_SHARED,pad_d[0],pad_WLIN[5],pad_d[0],,bidirectional,DCIM or L_SRAM,serial input or Q[0]/MX output depending dsel; L_SRAM overlay; verify top mux,"10,47"
+55,底侧,DCIM_SHARED,pad_dsel[2],pad_WLIN[6],pad_dsel[2],,bidirectional,DCIM or L_SRAM,MX_S[3:5] observe or select; L_SRAM overlay; verify top mux,"164,48"
+56,底侧,DCIM_SHARED,pad_dsel[1],pad_WLIN[7],pad_dsel[1],,bidirectional,DCIM or L_SRAM,MX_S[3:5] observe or select; L_SRAM overlay; verify top mux,"163,49"
+57,底侧,DCIM_SHARED,pad_dsel[0],pad_WLIN[8],pad_dsel[0],,bidirectional,DCIM or L_SRAM,MX_S[3:5] observe or select; L_SRAM overlay; verify top mux,"162,50"
+58,底侧,DCIM_SHARED,pad_qsel[2],pad_WLIN[9],pad_qsel[2],,bidirectional,DCIM or L_SRAM,MX_S[6:8] observe or select; L_SRAM overlay; verify top mux,"142,51"
+59,底侧,DCIM_SHARED,pad_qsel[1],pad_WLIN[10],pad_qsel[1],,bidirectional,DCIM or L_SRAM,MX_S[6:8] observe or select; L_SRAM overlay; verify top mux,"143,52"
+60,底侧,DCIM_SHARED,pad_qsel[0],pad_WLIN[11],pad_qsel[0],,bidirectional,DCIM or L_SRAM,MX_S[6:8] observe or select; L_SRAM overlay; verify top mux,"144,53"
+61,底侧,DCIM_SHARED,pad_forming,pad_WLIN[12],pad_forming,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"111,54"
+62,底侧,DCIM_SHARED,pad_set,pad_WLIN[13],pad_set,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"112,55"
+63,底侧,DCIM_SHARED,pad_reset,pad_WLIN[14],pad_reset,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"113,56"
+64,底侧,DCIM_SHARED,pad_read,pad_WLIN[15],pad_read,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"18,57"
+65,右侧,DCIM_SHARED,pad_wlen,pad_BL[0],pad_wlen,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"123,58"
+66,右侧,DCIM_SHARED,pad_blen,pad_BL[1],pad_blen,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"122,59"
+67,右侧,DCIM_SHARED,pad_slen,pad_BL[2],pad_slen,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"121,60"
+68,右侧,DCIM_SHARED,pad_tmbldisch,pad_BL[3],pad_tmbldisch,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"124,61"
+69,右侧,DCIM_SHARED,pad_tmwldisch,pad_BL[4],pad_tmwldisch,,output,DCIM or L_SRAM,RESULT_OUT sequential bit; L_SRAM overlay; verify top mux,"125,62"
+70,右侧,DCIM_SHARED,pad_sarestrim[3],pad_BL[5],pad_sarestrim[3],,output,DCIM or L_SRAM,RESULT_OUT bit 9..12; L_SRAM overlay; verify top mux,"17,63"
+71,右侧,DCIM_SHARED,pad_sarestrim[2],pad_BL[6],pad_sarestrim[2],,output,DCIM or L_SRAM,RESULT_OUT bit 9..12; L_SRAM overlay; verify top mux,"16,64"
+72,右侧,DCIM_SHARED,pad_sarestrim[1],pad_BL[7],pad_sarestrim[1],,output,DCIM or L_SRAM,RESULT_OUT bit 9..12; L_SRAM overlay; verify top mux,"15,65"
+73,右侧,DCIM_SHARED,pad_sarestrim[0],pad_SL[0],pad_sarestrim[0],,output,DCIM or L_SRAM,RESULT_OUT bit 9..12; L_SRAM overlay; verify top mux,"12,66"
+74,右侧,DCIM_SHARED,pad_repen,pad_SL[1],pad_repen,,output,DCIM or L_SRAM,RESULT_OUT bit 13; L_SRAM overlay; verify top mux,"20,67"
+75,右侧,DCIM_SHARED,pad_ADDR[9],pad_SL[2],pad_ADDR[9],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"38,68"
+76,右侧,DCIM_SHARED,pad_ADDR[8],pad_SL[3],pad_ADDR[8],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"37,69"
+77,右侧,DCIM_SHARED,pad_ADDR[7],pad_SL[4],pad_ADDR[7],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"36,70"
+78,右侧,DCIM_SHARED,pad_ADDR[6],pad_SL[5],pad_ADDR[6],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"35,71"
+79,右侧,DCIM_SHARED,pad_ADDR[5],pad_SL[6],pad_ADDR[5],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"34,72"
+80,右侧,DCIM_SHARED,pad_ADDR[4],pad_SL[7],pad_ADDR[4],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"33,73"
+81,右侧,DCIM_SHARED,pad_ADDR[3],pad_VRWL,pad_ADDR[3],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"32,74"
+82,右侧,DCIM_SHARED,pad_ADDR[2],pad_TVWL,pad_ADDR[2],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"31,75"
+83,右侧,DCIM_SHARED,pad_ADDR[1],pad_SRSW[0],pad_ADDR[1],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"30,77"
+84,右侧,DCIM_SHARED,pad_ADDR[0],pad_SRSW[1],pad_ADDR[0],,output,DCIM or L_SRAM,RESULT_OUT bit 14..23 in DCIM mode; L_SRAM overlay; verify top mux,"29,76"
+85,右侧,DCIM_SHARED,pad_SRSW[1],pad_VDDH,pad_SRSW[1],,output,DCIM or L_SRAM,RESULT_OUT bit 24..25; L_SRAM overlay; verify top mux,"76,44,87"
+86,右侧,DCIM_SHARED,pad_SRSW[0],pad_o[1],pad_SRSW[0],,output,DCIM or L_SRAM,RESULT_OUT bit 24..25; L_SRAM overlay; verify top mux,"77,106"
+87,右侧,DCIM_SHARED,pad_icell,pad_o[2],pad_icell,,output,DCIM or L_SRAM,RESULT_OUT bit 26; L_SRAM overlay; verify top mux,"114,95"
+88,右侧,DCIM_SHARED,pad_q[7],pad_o[3],pad_q[7],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"148,94"
+89,右侧,DCIM_SHARED,pad_q[6],pad_o[4],pad_q[6],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"149,93"
+90,右侧,DCIM_SHARED,pad_q[5],pad_o[5],pad_q[5],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"150,92"
+91,右侧,DCIM_SHARED,pad_q[4],pad_o[6],pad_q[4],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"151,91"
+92,右侧,DCIM_SHARED,pad_q[3],pad_o[7],pad_q[3],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"152,90"
+93,右侧,DCIM_SHARED,pad_q[2],pad_o[8],pad_q[2],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"153,89"
+94,右侧,DCIM_SHARED,pad_q[1],pad_o[9],pad_q[1],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"154,88"
+95,右侧,DCIM_SHARED,pad_q[0],pad_o[10],pad_q[0],,output,DCIM or L_SRAM,RESULT_OUT bit 27..34; L_SRAM overlay; verify top mux,"155,86"
+96,右侧,DCIM_SHARED,pad_o[1],pad_o[11],pad_o[1],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"106,85"
+97,顶侧,DCIM_SHARED,pad_o[2],pad_o[12],pad_o[2],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"95,84"
+98,顶侧,DCIM_SHARED,pad_o[3],pad_o[13],pad_o[3],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"94,83"
+99,顶侧,DCIM_SHARED,pad_o[4],pad_o[14],pad_o[4],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"93,82"
+100,顶侧,DCIM_SHARED,pad_o[5],pad_o[15],pad_o[5],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"92,81"
+101,顶侧,DCIM_SHARED,pad_o[6],pad_o[16],pad_o[6],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"91,80"
+102,顶侧,DCIM_SHARED,pad_o[7],pad_bytemask[0],pad_o[7],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"90,115"
+103,顶侧,DCIM_SHARED,pad_o[8],pad_bytemask[1],pad_o[8],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"89,116"
+104,顶侧,DCIM_SHARED,pad_o[9],pad_bytemask[2],pad_o[9],,output,DCIM or L_SRAM,RESULT_OUT bit 34+i (direct); L_SRAM overlay; verify top mux,"88,119"
+105,顶侧,DCIM_SHARED,pad_o[10],pad_mod[0],pad_o[10],,output,DCIM or L_SRAM,CLKOUT_RS sampled result bit 35..39; L_SRAM overlay; verify top mux,"86,118"
+106,顶侧,DCIM_SHARED,pad_o[11],pad_mod[1],pad_o[11],,output,DCIM or L_SRAM,CLKOUT_RS sampled result bit 35..39; L_SRAM overlay; verify top mux,"85,136"
+107,顶侧,DCIM_SHARED,pad_o[12],pad_reset,pad_o[12],,output,DCIM or L_SRAM,CLKOUT_RS sampled result bit 35..39; L_SRAM overlay; verify top mux,"84,113"
+108,顶侧,DCIM_SHARED,pad_o[13],pad_set,pad_o[13],,output,DCIM or L_SRAM,CLKOUT_RS sampled result bit 35..39; L_SRAM overlay; verify top mux,"83,112"
+109,顶侧,DCIM_SHARED,pad_o[14],pad_forming,pad_o[14],,output,DCIM or L_SRAM,CLKOUT_RS sampled result bit 35..39; L_SRAM overlay; verify top mux,"82,111"
+110,顶侧,AUX_SHARED,TOP_AUX_110 (TBD),pad_icell,,PLL_FREQ_MON (TBD),output,PLL,Reserved shared signal position; assign only after top-level mux review; L_SRAM overlay; verify top mux; Optional divided/buffered frequency monitor; not present in current DCIM pad map,114
+111,顶侧,AUX_SHARED,TOP_AUX_111 (TBD),,,PLL_LOCK/OSC_STATUS (TBD),output,PLL,Reserved shared signal position; assign only after top-level mux review; Optional status monitor; requires RTL/OA top-level addition,
+112,顶侧,AUX_SHARED,TOP_AUX_112 (TBD),,,PLL_EXT_CLK_P (TBD),analog_input,PLL,Reserved shared signal position; assign only after top-level mux review; Dedicated external clock P if PLL is standalone; otherwise use vip,
+113,顶侧,AUX_SHARED,TOP_AUX_113 (TBD),,,PLL_EXT_CLK_N (TBD),analog_input,PLL,Reserved shared signal position; assign only after top-level mux review; Dedicated external clock N if PLL is standalone; otherwise use vin,
+114,顶侧,AUX_SHARED,TOP_TEST_MODE[0] (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+115,顶侧,AUX_SHARED,TOP_TEST_MODE[1] (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+116,顶侧,AUX_SHARED,TOP_TEST_EN (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+117,顶侧,AUX_SHARED,GLOBAL_RESET_N (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+118,顶侧,AUX_SHARED,SRAM_CE (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+119,顶侧,AUX_SHARED,SRAM_WE (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+120,顶侧,AUX_SHARED,SRAM_RE (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+121,顶侧,AUX_SHARED,SRAM_CLK (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+122,顶侧,AUX_SHARED,L_SRAM_SENSE_EN (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+123,顶侧,AUX_SHARED,DCIM_CAPTURE_TRIG (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+124,顶侧,AUX_SHARED,PLL_BIAS_RET (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+125,顶侧,AUX_SHARED,PLL_TEST_EN (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+126,顶侧,AUX_SHARED,DEBUG_OUT[0] (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+127,顶侧,AUX_SHARED,DEBUG_OUT[1] (TBD),,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
+128,顶侧,AUX_SHARED,NC/RESERVED,,,,TBD,TOP_MUX/TBD,需要在 TOP_CHIP 原理图和 pad ring 中实现/确认后才能封装,
